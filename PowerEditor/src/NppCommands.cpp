@@ -2293,7 +2293,7 @@ void Notepad_plus::command(int id)
 					// Not in admin mode, and file might be protected. So we can't change the file attributes.
 					_nativeLangSpeaker.messageBox("NoAdminRight2ChangeReadOnlyFileAttribute",
 						_pPublicInterface->getHSelf(),
-						L"Please run Notepad++ as administrator to change the file attributes.",
+						L"Please run free-note as administrator to change the file attributes.",
 						L"Changing file read-only attribute failed",
 						MB_OK | MB_ICONWARNING);
 				}
@@ -3400,8 +3400,8 @@ void Notepad_plus::command(int id)
 				NativeLangSpeaker *pNativeSpeaker = (NppParameters::getInstance()).getNativeLangSpeaker();
 				pNativeSpeaker->messageBox("NeedToRestartToLoadPlugins",
 					_pPublicInterface->getHSelf(),
-					L"You have to restart Notepad++ to load plugins you installed.",
-					L"Notepad++ needs to be relaunched",
+					L"You have to restart free-note to load plugins you installed.",
+					L"free-note needs to be relaunched",
 					MB_OK | MB_APPLMODAL);
 			}
             break;
@@ -3483,7 +3483,7 @@ void Notepad_plus::command(int id)
         {
 			_nativeLangSpeaker.messageBox("ContextMenuXmlEditWarning",
 				_pPublicInterface->getHSelf(),
-				L"Editing contextMenu.xml allows you to modify your Notepad++ popup context menu on edit zone.\rYou have to restart your Notepad++ to take effect after modifying contextMenu.xml.",
+				L"Editing contextMenu.xml allows you to modify your free-note popup context menu on edit zone.\rYou have to restart your free-note to take effect after modifying contextMenu.xml.",
 				L"Editing contextMenu",
 				MB_OK|MB_APPLMODAL);
 
@@ -3779,13 +3779,15 @@ void Notepad_plus::command(int id)
 		{
 			// wingup doesn't work with the obsolete security layer (API) under xp since downloads are secured with SSL on notepad_plus_plus.org
 			const NppParameters& nppParams = NppParameters::getInstance();
+			if (nppParams.isNppAutoUpdateDisabled())
+				break;
 			winVer ver = nppParams.getWinVersion();
 			if (ver <= WV_XP)
 			{
 				long res = _nativeLangSpeaker.messageBox("XpUpdaterProblem",
 					_pPublicInterface->getHSelf(),
-					L"Notepad++ updater is not compatible with XP due to the obsolete security layer under XP.\rDo you want to go to Notepad++ page to download the latest version?",
-					L"Notepad++ Updater",
+					L"free-note updater is not compatible with XP due to the obsolete security layer under XP.\rDo you want to go to free-note page to download the latest version?",
+					L"free-note Updater",
 					MB_YESNO);
 
 				if (res == IDYES)
@@ -3818,7 +3820,7 @@ void Notepad_plus::command(int id)
 						{
 							_nativeLangSpeaker.messageBox("GUpProxyConfNeedAdminMode",
 								_pPublicInterface->getHSelf(),
-								L"Please relaunch Notepad++ in Admin mode to configure proxy.",
+								L"Please relaunch free-note in Admin mode to configure proxy.",
 								L"Proxy Settings",
 								MB_OK | MB_APPLMODAL);
 							return;

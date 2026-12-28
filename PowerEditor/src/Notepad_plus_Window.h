@@ -52,15 +52,13 @@ public:
 		::DestroyWindow(_hSelf);
 	}
 
-	static const wchar_t * getClassName() {
-		return _className;
-	}
+	static const wchar_t* getClassName();
 
 	HICON getAbsentIcoHandle() {
 		return _hIconAbsent;
 	}
 
-	static HWND gNppHWND;	//static handle to Notepad++ window, NULL if non-existent
+	static HWND gNppHWND;	//static handle to free-note window, NULL if non-existent
 
 	void setStartupBgColor(COLORREF BgColor);
 
@@ -73,7 +71,6 @@ private:
 	static LRESULT CALLBACK Notepad_plus_Proc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam);
 	LRESULT runProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam);
 
-	static constexpr wchar_t _className[32] = L"Notepad++";
 	bool _isPrelaunch = false;
 	bool _disablePluginsManager = false;
 

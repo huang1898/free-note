@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Only explicit plugin operations use WinGUp. There is no application update feed. -->
+<GUPInput>
+    <SoftwareName>free-note</SoftwareName>
+    <ClassName2Close>free-note</ClassName2Close>
+    <MessageBoxTitle isModal="no">free-note</MessageBoxTitle>
+    <SilentMode>yes</SilentMode>
+</GUPInput>

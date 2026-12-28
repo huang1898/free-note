@@ -141,7 +141,7 @@ intptr_t CALLBACK AboutDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM lPar
 			//_pageLink.create(::GetDlgItem(_hSelf, IDC_AUTHOR_NAME), L"https://notepad-plus-plus.org/news/v881-we-are-with-ukraine/");
             
 			_pageLink.init(_hInst, _hSelf);
-			_pageLink.create(::GetDlgItem(_hSelf, IDC_AUTHOR_NAME), L"https://notepad-plus-plus.org/news/v8964-released/");
+			_pageLink.create(::GetDlgItem(_hSelf, IDC_AUTHOR_NAME), L"https://github.com/notepad-plus-plus/notepad-plus-plus/tree/v8.9.6.4");
             //_pageLink.create(::GetDlgItem(_hSelf, IDC_HOME_ADDR), L"https://notepad-plus-plus.org/");
 
 			return TRUE;
@@ -188,7 +188,7 @@ intptr_t CALLBACK AboutDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM lPar
 			const int iconSize = _dpiManager.scale(80);
 			if (_hIcon == nullptr)
 			{
-				DPIManagerV2::loadIcon(_hInst, MAKEINTRESOURCE(NppDarkMode::isEnabled() ? IDI_CHAMELEON_DM : IDI_CHAMELEON), iconSize, iconSize, &_hIcon);
+				DPIManagerV2::loadIcon(_hInst, MAKEINTRESOURCE(IDI_M30ICON), iconSize, iconSize, &_hIcon);
 				//DPIManagerV2::loadIcon(_hInst, MAKEINTRESOURCE(IDI_WITHUKRAINE), iconSize, iconSize, &_hIcon);
 				//DPIManagerV2::loadIcon(_hInst, MAKEINTRESOURCE(NppDarkMode::isEnabled() ? IDI_TAIWANSSOVEREIGNTY_DM : IDI_TAIWANSSOVEREIGNTY), iconSize, iconSize, &_hIcon);
 			}
@@ -332,23 +332,11 @@ intptr_t CALLBACK DebugInfoDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM 
 			_debugInfoStr += cloudPath.empty() ? L"OFF" : cloudPath;
 			_debugInfoStr += L"\r\n";
 
-			//  Auto-Update:
-			// 
-			//  WinGUp  | disableNppAutoUpdate.xml || Auto-Update status
-			//  ========================================================
-			//  present |         present          ||      OFF
-			//  --------------------------------------------------------
-			//  absent  |         present          ||      OFF
-			//  --------------------------------------------------------
-			//  present |         absent           ||      ON
-			//  --------------------------------------------------------
-			//  absent  |         absent           ||      OFF
-			//
 			_debugInfoStr += L"WinGUp: ";
 			_debugInfoStr += nppGui._doesExistUpdater ? L"present" : L"absent";
 			_debugInfoStr += L"\r\n";
-			_debugInfoStr += L"disableNppAutoUpdate.xml: ";
-			_debugInfoStr += nppParam.isNppAutoUpdateDisabled() ? L"present" : L"absent";
+			_debugInfoStr += L"Application updates: ";
+			_debugInfoStr += nppParam.isNppAutoUpdateDisabled() ? L"disabled" : L"enabled";
 			_debugInfoStr += L"\r\n";
 
 			// Periodic Backup
@@ -681,7 +669,7 @@ void DebugInfoDlg::refreshDebugInfo()
 
 const wchar_t COMMAND_ARG_HELP[] = L"Usage:\r\n\
 \r\n\
-notepad++ [--help] [-multiInst] [-noPlugin] [-lLanguage] [-udl=\"My UDL Name\"]\r\n\
+free-note [--help] [-multiInst] [-noPlugin] [-lLanguage] [-udl=\"My UDL Name\"]\r\n\
 [-LlangCode] [-nLineNumber] [-cColumnNumber] [-pPosition] [-xLeftPos] [-yTopPos]\r\n\
 [-monitor] [-nosession] [-notabbar] [-systemtray] [-loadingTime] [-alwaysOnTop]\r\n\
 [-ro] [-fullReadOnly] [-fullReadOnlySavingForbidden] [-openSession] [-r]\r\n\
@@ -691,35 +679,35 @@ notepad++ [--help] [-multiInst] [-noPlugin] [-lLanguage] [-udl=\"My UDL Name\"]\
 [filePath]\r\n\
 \r\n\
 --help: This help message\r\n\
--multiInst: Launch another Notepad++ instance\r\n\
--noPlugin: Launch Notepad++ without loading any plugin\r\n\
+-multiInst: Launch another free-note instance\r\n\
+-noPlugin: Launch free-note without loading any plugin\r\n\
 -l: Open file or Ghost type with syntax highlighting of choice\r\n\
 -udl=\"My UDL Name\": Open file by applying User Defined Language\r\n\
 -L: Apply indicated localization, langCode is browser language code\r\n\
 -n: Scroll to indicated line on filePath\r\n\
 -c: Scroll to indicated column on filePath\r\n\
 -p: Scroll to indicated position on filePath\r\n\
--x: Move Notepad++ to indicated left side position on the screen\r\n\
--y: Move Notepad++ to indicated top position on the screen\r\n\
+-x: Move free-note to indicated left side position on the screen\r\n\
+-y: Move free-note to indicated top position on the screen\r\n\
 -monitor: Open file with file monitoring enabled\r\n\
--nosession: Launch Notepad++ without previous session\r\n\
--notabbar: Launch Notepad++ without tab bar\r\n\
+-nosession: Launch free-note without previous session\r\n\
+-notabbar: Launch free-note without tab bar\r\n\
 -ro: Make the filePath read-only\r\n\
 -fullReadOnly: Open all files read-only by default, toggling the R/O off and saving is allowed\r\n\
 -fullReadOnlySavingForbidden: Open all files read-only by default, toggling the R/O off and saving is disabled\r\n\
--systemtray: Launch Notepad++ directly in system tray\r\n\
--loadingTime: Display Notepad++ loading time\r\n\
--alwaysOnTop: Make Notepad++ always on top\r\n\
+-systemtray: Launch free-note directly in system tray\r\n\
+-loadingTime: Display free-note loading time\r\n\
+-alwaysOnTop: Make free-note always on top\r\n\
 -openSession: Open a session. filePath must be a session file\r\n\
 -r: Open files recursively. This argument will be ignored if filePath contains no wildcard character\r\n\
 -qn=\"Easter egg name\": Ghost type easter egg via its name\r\n\
 -qt=\"text to display.\": Ghost type the given text\r\n\
 -qf=\"D:\\my quote.txt\": Ghost type a file content via the file path\r\n\
 -qSpeed: Ghost typing speed. Value from 1 to 3 for slow, fast and fastest\r\n\
--quickPrint: Print the file given as argument then quit Notepad++\r\n\
+-quickPrint: Print the file given as argument then quit free-note\r\n\
 -settingsDir=\"d:\\your settings dir\\\": Override the default settings dir\r\n\
 -openFoldersAsWorkspace: open filePath of folder(s) as workspace\r\n\
--titleAdd=\"string\": add string to Notepad++ title bar\r\n\
+-titleAdd=\"string\": add string to free-note title bar\r\n\
 filePath: file or folder name to open (absolute or relative path name)\r\n\
 ";
 

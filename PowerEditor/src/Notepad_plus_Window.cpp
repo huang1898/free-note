@@ -20,6 +20,41 @@
 
 HWND Notepad_plus_Window::gNppHWND = NULL;
 
+// Match single-instance forwarding to the portable configuration directory.
+// A second copy of free-note must not receive documents meant for this one.
+const wchar_t* Notepad_plus_Window::getClassName()
+{
+	static const std::wstring name = [] {
+		std::wstring id = L"free-note.Instance";
+		wchar_t directory[MAX_PATH]{};
+		const DWORD length = ::GetModuleFileNameW(nullptr, directory, MAX_PATH);
+		if (!length || length >= MAX_PATH || !::PathRemoveFileSpecW(directory))
+			return id;
+
+		const std::wstring marker = std::wstring(directory) + L"\\doLocalConf.xml";
+		if (!::PathFileExistsW(marker.c_str()))
+			return id;
+
+		// Directory IDs stay the same through path case changes and junctions.
+		HANDLE folder = ::CreateFileW(directory, 0, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+			nullptr, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, nullptr);
+		if (folder == INVALID_HANDLE_VALUE)
+			return id;
+
+		BY_HANDLE_FILE_INFORMATION info{};
+		const BOOL found = ::GetFileInformationByHandle(folder, &info);
+		::CloseHandle(folder);
+		if (found)
+		{
+			id += L"." + std::to_wstring(info.dwVolumeSerialNumber)
+				+ L"." + std::to_wstring(info.nFileIndexHigh)
+				+ L"." + std::to_wstring(info.nFileIndexLow);
+		}
+		return id;
+	}();
+	return name.c_str();
+}
+
 namespace // anonymous
 {
 
@@ -75,7 +110,7 @@ void Notepad_plus_Window::init(HINSTANCE hInst, HWND parent, const wchar_t *cmdL
 	nppClass.hCursor = ::LoadCursor(NULL, IDC_ARROW);
 	nppClass.hbrBackground = ::CreateSolidBrush(::GetSysColor(COLOR_MENU));
 	nppClass.lpszMenuName = MAKEINTRESOURCE(IDR_M30_MENU);
-	nppClass.lpszClassName = _className;
+	nppClass.lpszClassName = getClassName();
 
 	_isPrelaunch = cmdLineParams->_isPreLaunch;
 
@@ -98,8 +133,8 @@ void Notepad_plus_Window::init(HINSTANCE hInst, HWND parent, const wchar_t *cmdL
 
 	_hSelf = ::CreateWindowEx(
 		WS_EX_ACCEPTFILES | (_notepad_plus_plus_core._nativeLangSpeaker.isRTL() ? WS_EX_LAYOUTRTL : 0),
-		_className,
-		L"Notepad++",
+		getClassName(),
+		L"free-note",
 		(WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN),
 		// CreateWindowEx bug : set all 0 to walk around the problem
 		0, 0, 0, 0,
@@ -410,12 +445,12 @@ void Notepad_plus_Window::init(HINSTANCE hInst, HWND parent, const wchar_t *cmdL
 	{
 		std::chrono::steady_clock::duration nppInitTime = (std::chrono::steady_clock::now() - g_nppStartTimePoint) - g_pluginsLoadingTime - sessionLoadingTime - cmdlineParamsLoadingTime;
 		std::wstringstream wss;
-		wss << L"Notepad++ initialization: " << std::chrono::hh_mm_ss{ std::chrono::duration_cast<std::chrono::milliseconds>(nppInitTime) } << std::endl;
+		wss << L"free-note initialization: " << std::chrono::hh_mm_ss{ std::chrono::duration_cast<std::chrono::milliseconds>(nppInitTime) } << std::endl;
 		wss << L"Plugins loading: " << std::chrono::hh_mm_ss{ std::chrono::duration_cast<std::chrono::milliseconds>(g_pluginsLoadingTime) } << std::endl;
 		wss << L"Last session loading: " << std::chrono::hh_mm_ss{ std::chrono::duration_cast<std::chrono::milliseconds>(sessionLoadingTime) } << std::endl;
 		wss << L"Command line params handling: " << std::chrono::hh_mm_ss{ std::chrono::duration_cast<std::chrono::milliseconds>(cmdlineParamsLoadingTime) } << std::endl;
 		wss << L"Total loading time: " << std::chrono::hh_mm_ss{ std::chrono::duration_cast<std::chrono::milliseconds>(nppInitTime + g_pluginsLoadingTime + sessionLoadingTime + cmdlineParamsLoadingTime) };
-		::MessageBoxW(NULL, wss.str().c_str(), L"Notepad++ loading time (hh:mm:ss.ms)", MB_OK);
+		::MessageBoxW(NULL, wss.str().c_str(), L"free-note loading time (hh:mm:ss.ms)", MB_OK);
 	}
 
 	if (cmdLineParams->_displayCmdLineArgs)

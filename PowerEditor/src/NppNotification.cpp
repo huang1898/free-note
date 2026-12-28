@@ -789,7 +789,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 							_nativeLangSpeaker.messageBox("CannotMoveDoc",
 								_pPublicInterface->getHSelf(),
 								L"Document is modified, save it then try again.",
-								L"Move to new Notepad++ Instance",
+								L"Move to new free-note Instance",
 								MB_OK);
 						}
 						else

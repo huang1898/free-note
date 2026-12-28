@@ -1,3 +1,13 @@
+# free-note
+
+基于 Notepad++ 8.9.6.4 的 Windows x64 原生编辑器。双击便携目录中的 `free-note.exe` 即可使用。保留上游编辑内核、插件接口与快捷键，使用独立的会话和设置。
+
+[使用说明](使用说明.md) · [编译与测试](编译说明.md) · [第三方组件](free-note/notices/README.md) · [GPLv3](LICENSE)
+
+---
+
+## Upstream README
+
 What is Notepad++ ?
 ===================
 

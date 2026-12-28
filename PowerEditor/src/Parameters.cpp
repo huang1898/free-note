@@ -502,7 +502,7 @@ static constexpr WinMenuKeyDefinition winKeyDefs[]
 	// The following two commands are not in menu if (nppGUI._doesExistUpdater == 0).
 	// They cannot be derived from menu then, only for this reason the text is specified here.
 	// In localized environments, the text comes preferably from xml Menu/Main/Commands.
-	{ VK_NULL,    IDM_UPDATE_NPP,                               false, false, false, L"Update Notepad++" },
+	{ VK_NULL,    IDM_UPDATE_NPP,                               false, false, false, L"Update free-note" },
 	{ VK_NULL,    IDM_CONFUPDATERPROXY,                         false, false, false, L"Set Updater Proxy..." },
 	{ VK_NULL,    IDM_DEBUGINFO,                                false, false, false, nullptr },
 	{ VK_F1,      IDM_ABOUT,                                    false, false, false, nullptr }
@@ -1153,6 +1153,17 @@ NppParameters::NppParameters()
 	// Get current system code page
 	_currentSystemCodepage = GetACP();
 
+	// The saved AppPosition overrides this first-run window size.
+	RECT workArea{};
+	if (::SystemParametersInfoW(SPI_GETWORKAREA, 0, &workArea, 0))
+	{
+		const LONG width = workArea.right - workArea.left;
+		const LONG height = workArea.bottom - workArea.top;
+		const LONG w = std::min(1779L, width * 9 / 10);
+		const LONG h = std::min(1122L, height * 9 / 10);
+		_nppGUI._appPos = { (width - w) / 2, (height - h) / 2, w, h };
+	}
+
 	// Prepare for default path
 	wchar_t nppPath[MAX_PATH];
 	::GetModuleFileName(NULL, nppPath, MAX_PATH);
@@ -1284,7 +1295,7 @@ std::wstring NppParameters::getSettingsFolder() const
 	if (settingsFolderPath.empty())
 		return _nppPath;
 
-	pathAppend(settingsFolderPath, L"Notepad++");
+	pathAppend(settingsFolderPath, L"free-note");
 	return settingsFolderPath;
 }
 
@@ -1337,7 +1348,7 @@ bool NppParameters::load()
 	{
 		_userPath = getSpecialFolderLocation(CSIDL_APPDATA);
 
-		pathAppend(_userPath, L"Notepad++");
+		pathAppend(_userPath, L"free-note");
 		if (!doesDirectoryExist(_userPath.c_str()))
 			::CreateDirectory(_userPath.c_str(), NULL);
 
@@ -1858,16 +1869,6 @@ bool NppParameters::load()
 		pathAppend(filePath, noRegForOSAppRestartTrigger);
 		_isRegForOSAppRestartDisabled = doesFileExist(filePath.c_str());
 	}
-
-	//-------------------------------------------------------------//
-	// disableNppAutoUpdate.xml                                    //
-	// This empty xml file is optional. If it exists, auto-update  //
-	// will be disabled, even though WinGUp is present.            //
-	//-------------------------------------------------------------//
-	filePath = _nppPath;
-	std::wstring disableNppAutoUpdateFileName = L"disableNppAutoUpdate.xml";
-	pathAppend(filePath, disableNppAutoUpdateFileName);
-	_isNppAutoUpdateDisabled = doesFileExist(filePath.c_str());
 
 	return isAllLoaded;
 }
@@ -8965,5 +8966,5 @@ void NppParameters::buildGupParams(std::wstring& params)
 	params += sgd.signer_key_id();
 
 	params += L" -errLogPath=";
-	params += L"\"%LOCALAPPDATA%\\Notepad++\\log\\securityError.log\"";
+	params += L"\"%LOCALAPPDATA%\\free-note\\log\\securityError.log\"";
 }

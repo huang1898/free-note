@@ -1491,7 +1491,7 @@ SavingStatus FileManager::saveBuffer(BufferID id, const wchar_t* filename, bool 
 			return SavingStatus::SaveOpenFailed; // cannot continue
 
 		strTempFile = wszBuf;
-		strTempFile += L"npp-" + std::to_wstring(GetUnixSysTimeInMilliseconds()) + L".tmp"; // make unique temporary filename
+		strTempFile += L"free-note-" + std::to_wstring(GetUnixSysTimeInMilliseconds()) + L".tmp"; // make unique temporary filename
 		if (!UnicodeConvertor.openFile(strTempFile.c_str()))
 			return SavingStatus::SaveOpenFailed; // cannot continue, weird
 	}
@@ -1879,7 +1879,7 @@ bool FileManager::loadFileData(Document doc, int64_t fileSize, const wchar_t * f
 		{
 			pNativeSpeaker->messageBox("FileTooBigToOpen",
 				_pNotepadPlus->_pEditView->getHSelf(),
-				L"File is too big to be opened by Notepad++",
+				L"File is too big to be opened by free-note",
 				L"File size problem",
 				MB_OK | MB_APPLMODAL);
 
@@ -2116,7 +2116,7 @@ bool FileManager::loadFileData(Document doc, int64_t fileSize, const wchar_t * f
 			{
 				pNativeSpeaker->messageBox("FileMemoryAllocationFailed",
 					_pNotepadPlus->_pEditView->getHSelf(),
-					L"There is probably not enough contiguous free memory for the file being loaded by Notepad++.",
+					L"There is probably not enough contiguous free memory for the file being loaded by free-note.",
 					L"Exception: File memory allocation failed",
 					MB_OK | MB_APPLMODAL);
 			}

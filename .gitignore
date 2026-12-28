@@ -1,5 +1,10 @@
 #-------------------------------------------------------------------------------
 # VisualStudio
+/bin/
+/free-note-*.zip
+/free-note/__pycache__/
+/free-note/assets/__pycache__/
+/PowerEditor/visual.net/*.nativecodeanalysis.xml
 
 #-- User-specific files
 *.suo

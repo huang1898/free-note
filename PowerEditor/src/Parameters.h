@@ -1895,7 +1895,6 @@ private:
 
 	bool _isRegForOSAppRestartDisabled = false;
 	bool _doNppLogNetworkDriveIssue = false;
-	bool _isNppAutoUpdateDisabled = false;
 
 	bool _isEndSessionStarted = false;
 	bool _isEndSessionCritical = false;
@@ -1916,7 +1915,8 @@ public:
 	void setElevationRequired(bool val2set) { _isElevationRequired = val2set; }
 
 	bool doNppLogNetworkDriveIssue() const { return _doNppLogNetworkDriveIssue; }
-	bool isNppAutoUpdateDisabled() const { return _isNppAutoUpdateDisabled; }
+	// WinGUp is provided for Plugins Admin only. The upstream installer is not a free-note update.
+	bool isNppAutoUpdateDisabled() const { return true; }
 
 	void endSessionStart() { _isEndSessionStarted = true; }
 	bool isEndSessionStarted() const { return _isEndSessionStarted; }
